@@ -2,6 +2,27 @@
 
 class Settings extends App
 {
+  public function archive_post()
+  {
+    $this->requireLogin();
+    $this->requireCsrf();
+
+    $user_id = auth_user_id();
+    $show_all_archive_rows = isset($_POST['show_all_archive_rows'])
+      && $_POST['show_all_archive_rows'] === '1' ? 1 : 0;
+
+    $stmt = $this->db->prepare(
+      'INSERT INTO ' . $this->table('todolist_settings')
+      . ' (user_id, show_all_archive_rows) VALUES (?, ?)'
+      . ' ON DUPLICATE KEY UPDATE show_all_archive_rows = VALUES(show_all_archive_rows)'
+    );
+    $stmt->bind_param('ii', $user_id, $show_all_archive_rows);
+    $stmt->execute();
+    $stmt->close();
+
+    $this->redirect('/');
+  }
+
   public function todoist()
   {
     $this->requireLogin();

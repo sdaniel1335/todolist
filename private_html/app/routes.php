@@ -24,6 +24,11 @@ return array(
     )
   ),
   'POST' => array(
+    '/settings/archive' => array(
+      'controller' => 'settings',
+      'class' => 'Settings',
+      'action' => 'archive_post'
+    ),
     '/login' => array(
       'controller' => 'auth',
       'class' => 'Auth',

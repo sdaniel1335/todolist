@@ -14,6 +14,7 @@ define('LANG_EN_NEW_TODOIST_TASK', 'New Todoist task');
 define('LANG_EN_ADD_TO_TODOIST_TODAY', 'Add to Todoist Today');
 define('LANG_EN_COMPLETE_TASK', 'Complete task');
 define('LANG_EN_SAVE', 'Save');
+define('LANG_EN_SHOW_ALL_ARCHIVE_ROWS', 'Show all archive rows (instead of 100)');
 define('LANG_EN_DELETE', 'Delete');
 define('LANG_EN_ADD', 'Add');
 define('LANG_EN_MOVE_TO_TODOLIST', 'Move to Todolist');

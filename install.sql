@@ -5,6 +5,12 @@ CREATE TABLE IF NOT EXISTS `users` (
   `created_at` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS `todolist_settings` (
+  `user_id` int(10) UNSIGNED NOT NULL PRIMARY KEY,
+  `show_all_archive_rows` tinyint(1) NOT NULL DEFAULT 0,
+  CONSTRAINT `fk_todolist_settings_user_id` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE `todolist` (
   `id` int(10) UNSIGNED NOT NULL PRIMARY KEY AUTO_INCREMENT,
   `user_id` int(10) UNSIGNED NOT NULL,

@@ -186,9 +186,18 @@
   </section>
 
   <section class="task-section">
-    <div class="d-flex align-items-center gap-2 mb-2">
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
       <h2 class="h6 mb-0">Todolist</h2>
       <span class="badge text-bg-secondary"><?php echo count($todolist_tasks); ?></span>
+      <form method="post" action="<?php echo url('/settings/archive'); ?>" class="d-flex align-items-center gap-2 ms-auto">
+        <input type="hidden" name="_csrf" value="<?php echo htmlspecialchars(auth_csrf_token(), ENT_QUOTES, 'UTF-8'); ?>">
+        <div class="form-check form-switch mb-0">
+          <input class="form-check-input" type="checkbox" role="switch" id="show-all-archive-rows"
+            name="show_all_archive_rows" value="1"<?php if ($show_all_archive_rows) { ?> checked<?php } ?>>
+          <label class="form-check-label" for="show-all-archive-rows"><?php echo lang_html('SHOW_ALL_ARCHIVE_ROWS'); ?></label>
+        </div>
+        <button type="submit" class="btn btn-sm btn-outline-secondary"><?php echo lang_html('SAVE'); ?></button>
+      </form>
     </div>
 
     <div class="task-table-wrap">

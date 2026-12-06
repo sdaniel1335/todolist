@@ -14,6 +14,7 @@ define('LANG_HU_NEW_TODOIST_TASK', 'Új Todoist-feladat');
 define('LANG_HU_ADD_TO_TODOIST_TODAY', 'Hozzáadás a Todoist mai feladataihoz');
 define('LANG_HU_COMPLETE_TASK', 'Feladat befejezése');
 define('LANG_HU_SAVE', 'Mentés');
+define('LANG_HU_SHOW_ALL_ARCHIVE_ROWS', 'Az archívum összes sorának megjelenítése (100 helyett)');
 define('LANG_HU_DELETE', 'Törlés');
 define('LANG_HU_ADD', 'Hozzáadás');
 define('LANG_HU_MOVE_TO_TODOLIST', 'Áthelyezés a Todolistbe');

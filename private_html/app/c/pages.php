@@ -56,11 +56,22 @@ class Pages extends App
       }
     }
 
+    $show_all_archive_rows = 0;
+    $stmt = $this->db->prepare(
+      'SELECT show_all_archive_rows FROM ' . $this->table('todolist_settings') . ' WHERE user_id = ?'
+    );
+    $stmt->bind_param('i', $user_id);
+    $stmt->execute();
+    $stmt->bind_result($show_all_archive_rows);
+    $stmt->fetch();
+    $stmt->close();
+
     $todolist_tasks = array();
     $stmt = $this->db->prepare(
       'SELECT id, content, label, created_at FROM '
       . $this->table('todolist')
       . ' WHERE user_id = ? ORDER BY created_at DESC, id DESC'
+      . ($show_all_archive_rows ? '' : ' LIMIT 100')
     );
     $stmt->bind_param('i', $user_id);
     $stmt->execute();
@@ -84,7 +95,8 @@ class Pages extends App
         'todoist_today_ids' => $todoist_today_ids,
         'todoist_error' => $todoist_error,
         'has_todoist_api_key' => $has_todoist_api_key,
-        'todolist_tasks' => $todolist_tasks
+        'todolist_tasks' => $todolist_tasks,
+        'show_all_archive_rows' => (bool) $show_all_archive_rows
       )
     );
 
