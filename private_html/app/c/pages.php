@@ -58,11 +58,11 @@ class Pages extends App
 
     $show_all_archive_rows = 0;
     $stmt = $this->db->prepare(
-      'SELECT show_all_archive_rows FROM ' . $this->table('todolist_settings') . ' WHERE user_id = ?'
+      'SELECT show_all_archive_rows, export_pin FROM ' . $this->table('todolist_settings') . ' WHERE user_id = ?'
     );
     $stmt->bind_param('i', $user_id);
     $stmt->execute();
-    $stmt->bind_result($show_all_archive_rows);
+    $stmt->bind_result($show_all_archive_rows, $export_pin);
     $stmt->fetch();
     $stmt->close();
 
@@ -91,6 +91,7 @@ class Pages extends App
     $this->set(
       array(
         'title' => APP_TITLE,
+        'export_pin' => $export_pin,
         'todoist_tasks' => $todoist_tasks,
         'todoist_today_ids' => $todoist_today_ids,
         'todoist_error' => $todoist_error,

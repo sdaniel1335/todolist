@@ -2,6 +2,11 @@
 
 return array(
   'GET' => array(
+    '/export/{pin}' => array(
+      'controller' => 'ai_export',
+      'class' => 'ai_export',
+      'action' => 'download'
+    ),
     '/' => array(
       'controller' => 'pages',
       'class' => 'Pages',
@@ -24,6 +29,11 @@ return array(
     )
   ),
   'POST' => array(
+    '/settings/export' => array(
+      'controller' => 'settings',
+      'class' => 'Settings',
+      'action' => 'export_post'
+    ),
     '/settings/archive' => array(
       'controller' => 'settings',
       'class' => 'Settings',

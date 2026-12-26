@@ -7,7 +7,7 @@ class Todoist extends App
 
   public function __construct($api_key = null)
   {
-    parent::__construct();
+    parent::__construct($api_key !== null);
 
     if ($api_key === null) {
       $api_key = $this->loadApiKey(auth_user_id());

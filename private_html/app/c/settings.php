@@ -2,6 +2,33 @@
 
 class Settings extends App
 {
+  public function export_post()
+  {
+    $this->requireCsrf();
+    $pin = isset($_POST['pin']) ? $_POST['pin'] : null;
+    if (!is_string($pin) || ($pin !== '' && !preg_match('/^[0-9]{4}$/D', $pin))) {
+      $this->flash('error', lang('EXPORT_PIN_ERROR'));
+      $this->redirect('/');
+    }
+
+    $user_id = auth_user_id();
+    $table = $this->table('todolist_settings');
+    // A duplicate PIN must never update another user's settings.
+    $this->db->query("INSERT IGNORE INTO $table (user_id) VALUES ($user_id)");
+    $stmt = $this->db->prepare("UPDATE $table SET export_pin = NULLIF(?, '') WHERE user_id = ?");
+    $stmt->bind_param('si', $pin, $user_id);
+    try {
+      $saved = $stmt->execute();
+    } catch (mysqli_sql_exception $e) {
+      $saved = false;
+    }
+    $stmt->close();
+    if (!$saved) {
+      $this->flash('error', lang('EXPORT_PIN_ERROR'));
+    }
+    $this->redirect('/');
+  }
+
   public function archive_post()
   {
     $this->requireLogin();

@@ -8,6 +8,7 @@ CREATE TABLE IF NOT EXISTS `users` (
 CREATE TABLE IF NOT EXISTS `todolist_settings` (
   `user_id` int(10) UNSIGNED NOT NULL PRIMARY KEY,
   `show_all_archive_rows` tinyint(1) NOT NULL DEFAULT 0,
+  `export_pin` char(4) DEFAULT NULL UNIQUE,
   CONSTRAINT `fk_todolist_settings_user_id` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 

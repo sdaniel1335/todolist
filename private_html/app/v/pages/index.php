@@ -327,4 +327,54 @@
       </table>
     </div>
   </section>
+  <?php
+    $export_url = url('/export');
+    if (substr($export_url, 0, 1) === '/') {
+      $secure = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
+      $export_url = ($secure ? 'https://' : 'http://') . $_SERVER['HTTP_HOST'] . $export_url;
+    }
+    if ($export_pin !== null) {
+      $export_url .= '/' . $export_pin;
+    }
+  ?>
+  <form method="post" action="<?php echo url('/settings/export'); ?>" class="d-flex flex-wrap align-items-center gap-2 mt-3">
+    <input type="hidden" name="_csrf" value="<?php echo htmlspecialchars(auth_csrf_token(), ENT_QUOTES, 'UTF-8'); ?>">
+    <div class="d-flex flex-wrap align-items-center gap-2 me-auto">
+      <span class="text-break">AI URL <code id="export-url"><?php echo htmlspecialchars($export_url, ENT_QUOTES, 'UTF-8'); ?></code></span>
+      <button type="button" id="copy-export-url" class="btn btn-sm btn-outline-secondary"
+        data-copied="<?php echo lang_html('URL_COPIED'); ?>" data-manual="<?php echo lang_html('COPY_MANUALLY'); ?>">
+        <i class="bi bi-clipboard" aria-hidden="true"></i> <span aria-live="polite"><?php echo lang_html('COPY_URL'); ?></span>
+      </button>
+    </div>
+    <label for="export-pin">PIN</label>
+    <input id="export-pin" name="pin" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4"
+      class="form-control form-control-sm text-center" style="width: 5rem" autocomplete="off"
+      placeholder="0000" value="<?php echo htmlspecialchars((string) $export_pin, ENT_QUOTES, 'UTF-8'); ?>">
+    <button class="btn btn-sm btn-outline-secondary" type="submit"><?php echo lang_html('SAVE'); ?></button>
+  </form>
+  <small class="d-block text-end text-muted"><?php echo lang_html('EXPORT_HINT'); ?></small>
+  <script>
+    (function () {
+      var button = document.getElementById('copy-export-url');
+      var label = button.querySelector('span');
+      var original_label = label.textContent;
+      var reset_timer;
+
+      button.addEventListener('click', function () {
+        var url = document.getElementById('export-url').textContent;
+        function manual_copy() {
+          window.prompt(button.getAttribute('data-manual'), url);
+        }
+        if (!navigator.clipboard || !navigator.clipboard.writeText) {
+          manual_copy();
+          return;
+        }
+        navigator.clipboard.writeText(url).then(function () {
+          clearTimeout(reset_timer);
+          label.textContent = button.getAttribute('data-copied');
+          reset_timer = setTimeout(function () { label.textContent = original_label; }, 2000);
+        }, manual_copy);
+      });
+    })();
+  </script>
 </div>
